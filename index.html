@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kind Clay Co. — Handmade Polymer Clay Earrings</title>
+  <meta name="description" content="Kind Clay Co. — modern, lightweight polymer clay earrings, handmade in small batches.">
+
+  <!-- Fonts: Fraunces (soft high-contrast serif, matches the logo) + Jost (clean letterspaced sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Reusable arch-earring shape, drawn once and stamped everywhere -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="arch-earring">
+        <!-- gold ball post -->
+        <circle cx="54" cy="8" r="6" fill="#c9a35c"/>
+        <path d="M54 14 C54 22 50 24 50 30" fill="none" stroke="#c9a35c" stroke-width="3" stroke-linecap="round"/>
+        <!-- arch body (color set per use via CSS class) -->
+        <path class="arch-body" d="M12 148
+          L12 74 C12 46 28 28 50 28 C72 28 88 46 88 74 L88 148
+          Q88 152 84 152 L66 152 Q62 152 62 148
+          L62 80 C62 68 57 62 50 62 C43 62 38 68 38 80 L38 148
+          Q38 152 34 152 L16 152 Q12 152 12 148 Z"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a class="brand" href="#top"><img src="images/logo-wordmark.png" alt="Kind Clay Co."></a>
+    <nav class="site-nav" id="site-nav">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Hero (mirrors the Etsy banner) ===== -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="hero-logo"><img src="images/logo-full.png" alt="Kind Clay Co. — handmade earrings"></h1>
+        <p class="hero-blurb">Feather-light arches in warm, earthy tones — shaped, baked and finished by hand in small batches.</p>
+        <a class="btn" href="#shop">Shop the collection</a>
+      </div>
+      <div class="hero-earrings" aria-hidden="true">
+        <svg viewBox="0 0 100 160" class="earring cream tilt-l"><use href="#arch-earring"/></svg>
+        <svg viewBox="0 0 100 160" class="earring terracotta"><use href="#arch-earring"/></svg>
+        <svg viewBox="0 0 100 160" class="earring sage tilt-r"><use href="#arch-earring"/></svg>
+      </div>
+    </section>
+
+    <!-- ===== Shop ===== -->
+    <section class="shop" id="shop">
+      <h2>The Collection</h2>
+      <p class="section-sub">small batch &middot; nickel-free posts &middot; featherweight</p>
+
+      <div class="product-grid">
+        <article class="card">
+          <div class="card-visual">
+            <span class="card-brand">Kind Clay Co.</span>
+            <div class="pair">
+              <svg viewBox="0 0 100 160" class="earring cream"><use href="#arch-earring"/></svg>
+              <svg viewBox="0 0 100 160" class="earring cream"><use href="#arch-earring"/></svg>
+            </div>
+            <span class="card-label">handmade</span>
+          </div>
+          <div class="card-info">
+            <h3>Cloud Arch</h3>
+            <p class="price">$24</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual">
+            <span class="card-brand">Kind Clay Co.</span>
+            <div class="pair">
+              <svg viewBox="0 0 100 160" class="earring terracotta"><use href="#arch-earring"/></svg>
+              <svg viewBox="0 0 100 160" class="earring terracotta"><use href="#arch-earring"/></svg>
+            </div>
+            <span class="card-label">handmade</span>
+          </div>
+          <div class="card-info">
+            <h3>Terra Arch</h3>
+            <p class="price">$24</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual">
+            <span class="card-brand">Kind Clay Co.</span>
+            <div class="pair">
+              <svg viewBox="0 0 100 160" class="earring sage"><use href="#arch-earring"/></svg>
+              <svg viewBox="0 0 100 160" class="earring sage"><use href="#arch-earring"/></svg>
+            </div>
+            <span class="card-label">handmade</span>
+          </div>
+          <div class="card-info">
+            <h3>Sage Arch</h3>
+            <p class="price">$24</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-visual">
+            <span class="card-brand">Kind Clay Co.</span>
+            <div class="pair trio">
+              <svg viewBox="0 0 100 160" class="earring cream"><use href="#arch-earring"/></svg>
+              <svg viewBox="0 0 100 160" class="earring terracotta"><use href="#arch-earring"/></svg>
+              <svg viewBox="0 0 100 160" class="earring sage"><use href="#arch-earring"/></svg>
+            </div>
+            <span class="card-label">handmade</span>
+          </div>
+          <div class="card-info">
+            <h3>Trio Gift Set</h3>
+            <p class="price">$62</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about" id="about">
+      <h2>Made kindly, by hand</h2>
+      <p>Every pair starts as a soft block of polymer clay. It's conditioned, rolled, cut and baked in a
+      home studio, then finished with hypoallergenic, nickel-free hardware. No two pairs are perfectly
+      identical — that's the point.</p>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer / Contact ===== -->
+  <footer class="site-footer" id="contact">
+    <p class="footer-brand">Kind Clay Co.</p>
+    <p class="footer-tag">handmade earrings</p>
+    <div class="footer-links">
+      <a href="mailto:hello@kindclay.co">hello@kindclay.co</a>
+      <a href="#">Instagram</a>
+      <a href="#">Etsy</a>
+    </div>
+    <p class="copyright">&copy; 2026 Kind Clay Co.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

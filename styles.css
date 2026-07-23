@@ -1,0 +1,342 @@
+/* ============================================
+   Kind Clay Co. — warm, minimal, mobile-first
+   ============================================ */
+
+:root {
+  /* Palette pulled from the banner */
+  --taupe: #b3a89c;        /* banner background */
+  --taupe-deep: #a3988c;
+  --cream: #ece1d1;        /* cream earring */
+  --terracotta: #b26b46;   /* terracotta earring */
+  --sage: #a9ad94;         /* sage earring */
+  --gold: #c9a35c;         /* earring posts */
+  --ink: #1c1a18;          /* near-black text */
+  --paper: #f7f4ef;        /* page background */
+
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Jost', 'Segoe UI', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* All headings use Fraunces' large "display" cut — the high-contrast
+   style that matches the logo — even at small sizes */
+.brand, .hero h1, .shop h2, .about h2,
+.card-brand, .card-info h3, .footer-brand {
+  font-variation-settings: 'opsz' 144;
+  font-weight: 400;
+}
+
+/* Earring colors (applied to the SVG symbol per instance) */
+.earring.cream .arch-body      { fill: var(--cream); }
+.earring.terracotta .arch-body { fill: var(--terracotta); }
+.earring.sage .arch-body       { fill: var(--sage); }
+
+/* ============ Header ============ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: rgba(247, 244, 239, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(28, 26, 24, 0.08);
+}
+
+.brand { display: block; }
+
+.brand img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+.site-nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.site-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: lowercase;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.site-nav a:hover { border-color: var(--ink); }
+
+/* Hamburger (hidden on desktop) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+  background: none;
+  border: none;
+  padding: 6px 2px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 0.25s;
+}
+
+.menu-toggle.open span:first-child { transform: translateY(4.25px) rotate(45deg); }
+.menu-toggle.open span:last-child  { transform: translateY(-4.25px) rotate(-45deg); }
+
+/* ============ Hero (banner-style) ============ */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  background: var(--taupe);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 7vw, 6rem);
+  min-height: 62vh;
+}
+
+.hero-logo img {
+  width: clamp(280px, 36vw, 500px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-blurb {
+  margin-top: 1.5rem;
+  max-width: 34ch;
+  font-size: 1.02rem;
+  color: rgba(28, 26, 24, 0.75);
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.85rem 2.2rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: lowercase;
+  transition: opacity 0.2s;
+}
+
+.btn:hover { opacity: 0.82; }
+
+.hero-earrings {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 2.5vw, 1.75rem);
+}
+
+.hero-earrings .earring {
+  width: clamp(64px, 9vw, 110px);
+  filter: drop-shadow(0 10px 14px rgba(28, 26, 24, 0.18));
+}
+
+.hero-earrings .tilt-l { transform: rotate(-7deg) translateY(14px); }
+.hero-earrings .tilt-r { transform: rotate(7deg) translateY(10px); }
+
+/* ============ Shop ============ */
+.shop {
+  padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 6vw, 5rem);
+  text-align: center;
+}
+
+.shop h2, .about h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.section-sub {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  text-transform: lowercase;
+  color: rgba(28, 26, 24, 0.55);
+}
+
+.product-grid {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.75rem;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.card { text-align: center; }
+
+/* Mimics the taupe product card in the reference */
+.card-visual {
+  background: var(--taupe);
+  border-radius: 4px;
+  padding: 1.4rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover .card-visual {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(28, 26, 24, 0.14);
+}
+
+.card-brand {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.card-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: lowercase;
+}
+
+.pair {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.pair .earring {
+  width: 58px;
+  filter: drop-shadow(0 7px 9px rgba(28, 26, 24, 0.18));
+}
+
+.pair.trio .earring { width: 48px; }
+
+.card-info { margin-top: 1rem; }
+
+.card-info h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+
+.price {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  color: rgba(28, 26, 24, 0.65);
+}
+
+/* ============ About ============ */
+.about {
+  background: var(--cream);
+  text-align: center;
+  padding: clamp(3.5rem, 8vw, 6rem) 1.5rem;
+}
+
+.about p {
+  max-width: 56ch;
+  margin: 1.4rem auto 0;
+  color: rgba(28, 26, 24, 0.78);
+}
+
+/* ============ Footer ============ */
+.site-footer {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 3.5rem 1.5rem 2.5rem;
+}
+
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+
+.footer-tag {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: lowercase;
+  color: rgba(247, 244, 239, 0.65);
+}
+
+.footer-links {
+  margin-top: 1.8rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+}
+
+.footer-links a {
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  border-bottom: 1px solid rgba(247, 244, 239, 0.3);
+  padding-bottom: 2px;
+}
+
+.footer-links a:hover { border-color: var(--paper); }
+
+.copyright {
+  margin-top: 2.2rem;
+  font-size: 0.72rem;
+  color: rgba(247, 244, 239, 0.45);
+  letter-spacing: 0.1em;
+}
+
+/* ============ Mobile ============ */
+@media (max-width: 720px) {
+  .menu-toggle { display: flex; }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+    background: var(--paper);
+    border-bottom: 1px solid rgba(28, 26, 24, 0.08);
+    padding: 1.6rem 0;
+    display: none;
+  }
+
+  .site-nav.open { display: flex; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3rem;
+  }
+
+  .hero-blurb { margin-inline: auto; }
+  .hero-logo img { margin-inline: auto; }
+
+  .hero-earrings .earring { width: clamp(56px, 18vw, 84px); }
+}
